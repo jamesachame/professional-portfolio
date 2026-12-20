@@ -1,0 +1,238 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens: an analog "studio paper" look. Cream paper is the default;
+ * sections can switch to an ink or forest-green band with .tone-ink / .tone-green,
+ * which re-point the same tokens so every component adapts without new classes.
+ * Contrast on paper: fg 15:1, muted 7.7:1, subtle 5.4:1, accent 4.55:1.
+ */
+@theme static {
+  --color-bg: #e7e7d6;
+  --color-surface: #efefe2;
+  --color-surface-2: #dddcc8;
+  --color-line: #c4c2a9;
+  --color-line-strong: #8f8b72;
+  --color-fg: #1e1e1d;
+  --color-muted: #46453e;
+  --color-subtle: #5f5c4e;
+  --color-accent: #75653f;
+  --color-accent-strong: #5e5132;
+  --color-accent-ink: #f1f0e2;
+  --color-ok: #2f5a2a;
+  --color-warn: #9a4a1c;
+
+  /* Fixed brand colours (do not change per tone). */
+  --color-paper: #e7e7d6;
+  --color-ink: #1e1e1d;
+  --color-forest: #34432f;
+  --color-gold: #8c7a54;
+  --color-mustard: #d4a55a;
+
+  --font-sans: var(--font-body), ui-monospace, "Courier New", monospace;
+  --font-mono: var(--font-body), ui-monospace, "Courier New", monospace;
+  --font-display: var(--font-display-face), "Arial Narrow", Impact, sans-serif;
+  --font-script: var(--font-script-face), cursive;
+}
+
+/* Dark bands. Contrast (ink / green): fg 13.6 / 8.6, muted 8.7 / 5.5, subtle 6.2 / 4.6, accent 7.4 / 4.7. */
+.tone-ink,
+.tone-green {
+  --color-surface: color-mix(in srgb, var(--color-paper) 6%, transparent);
+  --color-surface-2: color-mix(in srgb, var(--color-paper) 10%, transparent);
+  --color-line: color-mix(in srgb, var(--color-paper) 16%, transparent);
+  --color-line-strong: color-mix(in srgb, var(--color-paper) 34%, transparent);
+  --color-fg: #e7e7d6;
+  --color-muted: #bdbca9;
+  --color-subtle: #b0ae9a;
+  --color-accent: #d4a55a;
+  --color-accent-strong: #e2b977;
+  --color-accent-ink: #1e1e1d;
+  --color-ok: #a9c79a;
+  --color-warn: #e3a55e;
+  background-color: var(--color-bg);
+  color: var(--color-fg);
+}
+.tone-ink {
+  --color-bg: #1e1e1d;
+}
+.tone-green {
+  --color-bg: #34432f;
+}
+/* A paper card sitting inside a dark band switches back to paper tokens. */
+.tone-paper {
+  --color-bg: #e7e7d6;
+  --color-surface: #efefe2;
+  --color-surface-2: #dddcc8;
+  --color-line: #c4c2a9;
+  --color-line-strong: #8f8b72;
+  --color-fg: #1e1e1d;
+  --color-muted: #46453e;
+  --color-subtle: #5f5c4e;
+  --color-accent: #75653f;
+  --color-accent-strong: #5e5132;
+  --color-accent-ink: #f1f0e2;
+  --color-ok: #2f5a2a;
+  --color-warn: #9a4a1c;
+  color: var(--color-fg);
+}
+
+html {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  color-scheme: light;
+  scroll-padding-top: 5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Film/paper grain over the whole page. Pure SVG noise, no image file. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.22;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.6 -.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Speckle "dust" for dark bands, like flecks on a dark print. */
+.speckle {
+  background-image:
+    radial-gradient(
+      circle at 20% 30%,
+      color-mix(in srgb, var(--color-paper) 18%, transparent) 0.6px,
+      transparent 1.2px
+    ),
+    radial-gradient(
+      circle at 70% 80%,
+      color-mix(in srgb, var(--color-paper) 12%, transparent) 0.6px,
+      transparent 1.2px
+    );
+  background-size:
+    23px 29px,
+    37px 31px;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 0.95;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-mustard) 55%, transparent);
+  color: var(--color-ink);
+}
+
+/* One consistent, clearly visible focus ring for keyboard users. */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Eyebrow with hairlines on both sides: "—— TEXT ——". */
+.rule-label {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.rule-label::before,
+.rule-label::after {
+  content: "";
+  height: 1px;
+  width: 4rem;
+  background: currentColor;
+  opacity: 0.5;
+}
+
+/* Ticket-tab edge under a dark band (decorative). */
+.tab-edge {
+  height: 3.5rem;
+  background: var(--color-bg);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 0,
+    80% 0,
+    79% 70%,
+    78% 100%,
+    22% 100%,
+    21% 70%,
+    20% 0,
+    0 0
+  );
+}
+
+/* Big faded outline words behind a heading (decorative). */
+.ghost-text {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  line-height: 0.85;
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--color-fg) 14%, transparent);
+  white-space: nowrap;
+  user-select: none;
+}
+
+/* Tech logo carousel (TechMarquee). Two identical lists scroll left; at -50% the second sits where the first began. */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee 45s linear infinite;
+}
+
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+/* No motion requested: show one static, wrapped row instead of a moving strip. */
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    mask-image: none;
+  }
+  .marquee-track {
+    animation: none;
+    width: auto;
+    justify-content: center;
+    padding-inline: 1.5rem;
+  }
+  .marquee-track > ul {
+    flex-shrink: 1;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 1.25rem;
+    padding-right: 0;
+  }
+  .marquee-dup {
+    display: none;
+  }
+}
