@@ -61,6 +61,18 @@ See `.env.example`. The variable is server-only and is read at build time, so re
 
 Any Node host that runs `npm run build && npm start` also works.
 
+## Deploy (Cloudflare Workers)
+
+The repo is set up for Cloudflare Workers through the OpenNext adapter (`wrangler.jsonc`, `open-next.config.ts`).
+
+- `name` in `wrangler.jsonc` must match the Worker's name in the Cloudflare dashboard (currently `portfolio`), and so must the `WORKER_SELF_REFERENCE` service. If you rename the Worker, change both.
+- In the Worker's **Settings → Build**, use:
+  - Build command: `npx opennextjs-cloudflare build`
+  - Deploy command: `npx wrangler deploy` (it hands off to `opennextjs-cloudflare deploy`)
+- Optional: add `CONTACT_WEBHOOK_URL` as a **build** variable, since it's read at build time.
+- Test locally with `npm run preview`, or deploy from your machine with `npm run deploy`.
+- `cacheComponents` is off in `next.config.ts` because OpenNext doesn't support it yet; with it on, every page hangs on Workers.
+
 ## How the site is built
 
 ```
