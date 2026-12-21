@@ -37,7 +37,7 @@ export function ProjectsSection() {
         ))}
       </div>
 
-      <div className="mt-24 border-t border-line pt-14">
+      <div id="my-projects" className="mt-24 border-t border-line pt-14">
         <h3 className="font-display text-4xl sm:text-5xl">
           Demo system designs
         </h3>

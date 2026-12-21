@@ -1,5 +1,6 @@
 import { ContactSection } from "@/components/Contact";
 import { Hero } from "@/components/Hero";
+import { ProjectShortcuts } from "@/components/ProjectShortcuts";
 import {
   AboutSection,
   ApproachSection,
@@ -13,6 +14,7 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <ProjectShortcuts />
       <ProjectsSection />
       <WebsitesSection />
       <CapabilitiesSection />
