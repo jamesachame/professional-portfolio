@@ -43,21 +43,15 @@ Rules built into the content model:
 
 Until then, each project shows a labelled "workflow schematic · screenshot placeholder" built from its own workflow steps.
 
-## Contact form
+## Contact
 
-The form validates input on the server and has spam protection: a hidden honeypot field and a minimum fill time.
-
-- **Without `CONTACT_WEBHOOK_URL`** (the current state), it runs in **demo mode**. A notice says messages aren't sent, and a valid submission shows "Demo mode: nothing was sent" with an email link.
-- **With `CONTACT_WEBHOOK_URL`**, it POSTs JSON to that URL. A Make.com or n8n webhook (which you can forward to email or Slack) or a Formspree endpoint all work. Delivery failures show an error with your email address.
-
-See `.env.example`. The variable is server-only and is read at build time, so redeploy after setting it.
+There's no contact form. The contact section has two buttons: **Email me** (a `mailto:` link to `site.email`) and **Message me on LinkedIn**. Change either in `src/content/site.ts`.
 
 ## Deploy (Vercel)
 
 1. Push this folder to a GitHub repo.
 2. In Vercel, choose **Add New → Project**, import the repo, and keep the defaults (it detects Next.js).
-3. Optional: add `CONTACT_WEBHOOK_URL` under **Settings → Environment Variables**.
-4. After the first deploy, set `site.url` in `src/content/site.ts` to the live URL (or your custom domain) and push. This makes the Open Graph image URLs absolute, so link previews work.
+3. After the first deploy, set `site.url` in `src/content/site.ts` to the live URL (or your custom domain) and push. This makes the Open Graph image URLs absolute, so link previews work.
 
 Any Node host that runs `npm run build && npm start` also works.
 
@@ -69,7 +63,6 @@ The repo is set up for Cloudflare Workers through the OpenNext adapter (`wrangle
 - In the Worker's **Settings → Build**, use:
   - Build command: `npx opennextjs-cloudflare build`
   - Deploy command: `npx wrangler deploy` (it hands off to `opennextjs-cloudflare deploy`)
-- Optional: add `CONTACT_WEBHOOK_URL` as a **build** variable, since it's read at build time.
 - Test locally with `npm run preview`, or deploy from your machine with `npm run deploy`.
 - `cacheComponents` is off in `next.config.ts` because OpenNext doesn't support it yet; with it on, every page hangs on Workers.
 
@@ -81,7 +74,6 @@ src/
     layout.tsx              Fonts, metadata, navbar, footer, skip link
     page.tsx                Homepage: puts the sections in order
     projects/[slug]/page.tsx  Case-study template (10 sections), prerendered for every project
-    actions.ts              Contact form server action (validation, spam checks, delivery)
     opengraph-image.tsx     Generated 1200×630 social preview image
     icon.svg                Favicon (placeholder "JA" monogram)
     not-found.tsx           404 page
@@ -89,13 +81,13 @@ src/
     Navbar.tsx              Sticky nav and accessible mobile menu (Escape closes it, aria-expanded)
     Hero.tsx, sections.tsx  Homepage sections
     ProjectCard.tsx, ProjectPreview.tsx, ArchitectureDiagram.tsx
-    ContactForm.tsx, Contact.tsx, Footer.tsx, ui.tsx (shared bits)
+    Contact.tsx, Footer.tsx, ui.tsx (shared bits)
   content/                  Everything you edit
 ```
 
-- **Static by default.** Every page is prerendered at build time. The only server code is the contact-form action.
+- **Static by default.** Every page is prerendered at build time. There is no server code beyond rendering.
 - **Diagrams are plain HTML/CSS.** They stay readable on mobile, where the layers stack vertically, and screen readers can read them.
-- **Accessibility:** semantic landmarks, a skip link, visible focus rings, labelled form errors, focus moved to the form result, and `prefers-reduced-motion` respected.
+- **Accessibility:** semantic landmarks, a skip link, visible focus rings, and `prefers-reduced-motion` respected.
 
 ## Checklist: what to supply or confirm
 
@@ -123,7 +115,6 @@ src/
 
 **Not connected or not yet working:**
 
-- [ ] Contact form is in demo mode until `CONTACT_WEBHOOK_URL` is set
 - [ ] No live demo or GitHub links. The client repos are private and the demo projects aren't built.
 - [ ] The five demo projects are designs only. No code, no results.
 - [ ] No measured results on any project. Add real ones with how they were measured, e.g. speed-to-lead from the dialer's call data.
