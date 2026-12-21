@@ -236,3 +236,11 @@ body::after {
     display: none;
   }
 }
+
+/* Horizontal carousels: keep native scrolling, hide the scrollbar. */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

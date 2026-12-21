@@ -64,6 +64,7 @@ export const linkedinLabel = site.linkedin
 
 export const navLinks = [
   { href: "/#projects", label: "Projects" },
+  { href: "/#websites", label: "Websites" },
   { href: "/#capabilities", label: "Capabilities" },
   { href: "/#about", label: "About" },
   { href: "/#contact", label: "Contact" },

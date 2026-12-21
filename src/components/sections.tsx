@@ -1,7 +1,9 @@
 import { clientProjects, demoProjects } from "@/content/projects";
 import { clients, linkedinLabel, site } from "@/content/site";
 import { capabilities, skillGroups } from "@/content/skills";
+import { webWork } from "@/content/work";
 import { ProjectCard } from "./ProjectCard";
+import { WorkCarousel } from "./WorkCarousel";
 import {
   ArrowRight,
   ButtonLink,
@@ -49,6 +51,28 @@ export function ProjectsSection() {
           ))}
         </div>
       </div>
+    </Section>
+  );
+}
+
+export function WebsitesSection() {
+  return (
+    <Section
+      id="websites"
+      tone="ink"
+      eyebrow="Websites & landing pages"
+      title="Live sites for local businesses"
+      intro={
+        <p>
+          Websites and landing pages I built for my own clients, plus
+          conversion-focused landing pages from my work as a landing page
+          developer at a marketing agency. Every page is hand-coded, and
+          most of my client sites run on GoHighLevel with lead forms tied
+          into the CRM.
+        </p>
+      }
+    >
+      <WorkCarousel items={webWork} />
     </Section>
   );
 }

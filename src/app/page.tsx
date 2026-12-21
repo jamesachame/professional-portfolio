@@ -5,6 +5,7 @@ import {
   ApproachSection,
   CapabilitiesSection,
   ProjectsSection,
+  WebsitesSection,
   SkillsSection,
 } from "@/components/sections";
 
@@ -13,6 +14,7 @@ export default function Home() {
     <>
       <Hero />
       <ProjectsSection />
+      <WebsitesSection />
       <CapabilitiesSection />
       <SkillsSection />
       <AboutSection />
