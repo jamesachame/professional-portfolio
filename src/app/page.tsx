@@ -5,6 +5,7 @@ import {
   AboutSection,
   ApproachSection,
   CapabilitiesSection,
+  CertificatesSection,
   ProjectsSection,
   WebsitesSection,
   SkillsSection,
@@ -19,6 +20,7 @@ export default function Home() {
       <WebsitesSection />
       <CapabilitiesSection />
       <SkillsSection />
+      <CertificatesSection />
       <AboutSection />
       <ApproachSection />
       <ContactSection />

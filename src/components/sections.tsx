@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { certificates } from "@/content/certificates";
 import { clientProjects, demoProjects } from "@/content/projects";
 import { clients, linkedinLabel, site } from "@/content/site";
 import { capabilities, skillGroups } from "@/content/skills";
@@ -145,6 +147,56 @@ export function SkillsSection() {
           </div>
         ))}
       </div>
+    </Section>
+  );
+}
+
+export function CertificatesSection() {
+  return (
+    <Section
+      id="certificates"
+      tone="green"
+      eyebrow="Always learning"
+      title="Certifications"
+      intro={
+        <p>
+          I keep training alongside client work. Learning how ads and agencies
+          run helps me build better systems for the teams behind them.
+        </p>
+      }
+    >
+      <ul className="grid gap-6 md:grid-cols-2">
+        {certificates.map((c) => (
+          <li key={c.slug} className="tone-paper bg-paper p-5 sm:p-7">
+            <a
+              href={c.image.src}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block border border-line-strong"
+            >
+              <Image
+                src={c.image.src}
+                alt={c.image.alt}
+                width={c.image.width}
+                height={c.image.height}
+                sizes="(min-width: 768px) 480px, 85vw"
+                className="h-auto w-full"
+              />
+              <span className="sr-only"> (opens full size in a new tab)</span>
+            </a>
+            <p className="mt-6 font-mono text-xs font-bold tracking-[0.15em] text-accent uppercase">
+              {c.kind} · {c.date}
+            </p>
+            <h3 className="font-display mt-2 text-3xl sm:text-4xl">
+              {c.title}
+            </h3>
+            <p className="mt-2 font-mono text-xs text-subtle">{c.issuer}</p>
+            <p className="mt-4 text-sm leading-relaxed text-muted">
+              {c.summary}
+            </p>
+          </li>
+        ))}
+      </ul>
     </Section>
   );
 }
