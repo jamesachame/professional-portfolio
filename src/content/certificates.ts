@@ -10,6 +10,7 @@ export interface Certificate {
   issuer: string;
   /** Date printed on the certificate. */
   date: string;
+  /** What I learned, in plain words. */
   summary: string;
   image: { src: string; alt: string; width: number; height: number };
 }
@@ -22,7 +23,7 @@ export const certificates: Certificate[] = [
     issuer: "FAMA PH (Facebook Ads Mastermind Philippines)",
     date: "November 28, 2026",
     summary:
-      "Completed a training immersion with Jey Digital, mentored by its agency owner and CEO, Jeah Tradio.",
+      "I learned how to lead a paid ads team from start to finish: getting the right information from the client, researching the market, drafting and running the ads, then reading the results and using them to plan what to run next.",
     image: {
       src: "/certificates/fama-elite-aip.webp",
       alt: "Certificate of Completion awarded to James Manuel Achame for the FAMA Elite Agency Immersion Program (AIP) Season 3, dated November 28, 2026",
@@ -37,7 +38,7 @@ export const certificates: Certificate[] = [
     issuer: "FAMA PH (Facebook Ads Mastermind Philippines)",
     date: "November 28, 2026",
     summary:
-      "Took part in a 100-day ads training program led by FAMA PH founder and lead strategist Sarah Maluyo.",
+      "I learned why people buy, how to research a market, and how to run ads based on research, facts and data instead of guesswork, with AI tools helping at every step.",
     image: {
       src: "/certificates/fama-elite-100-day.webp",
       alt: "Certificate of Participation presented to James Manuel Achame for the FAMA Elite 100-Day Transformation Program Season 3, dated November 28, 2026",
