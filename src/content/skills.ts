@@ -1,5 +1,5 @@
 /**
- * Capabilities and skills.
+ * Capabilities and the hero technology strip.
  *
  * "shipped" means it was used in delivered client work (the Landscapers Growth
  * projects). "demo" means used in demo system designs or still being learned. Only
@@ -82,33 +82,5 @@ export const capabilities: Capability[] = [
       { name: "Tailwind CSS", evidence: "shipped" },
       { name: "Deployment on Vercel", evidence: "shipped" },
     ],
-  },
-];
-
-/** Grouped skills for the Technical Skills section. */
-export const skillGroups: { title: string; evidence: Evidence; items: string[] }[] = [
-  {
-    title: "Used in delivered client work",
-    evidence: "shipped",
-    items: [
-      "TypeScript",
-      "Next.js 16 (App Router)",
-      "React 19",
-      "Tailwind CSS",
-      "Supabase (PostgreSQL, PL/pgSQL, Auth)",
-      "Vercel and Vercel Cron",
-      "GoHighLevel API v2",
-      "GoHighLevel webhooks and OAuth",
-      "Make.com",
-      "Twilio Voice SDK, TwiML, recordings",
-      "Twilio Voice Intelligence",
-      "Luxon (time zones)",
-      "Claude Code",
-    ],
-  },
-  {
-    title: "Used in demo designs or still learning",
-    evidence: "demo",
-    items: ["Claude API", "Tool calling", "Structured outputs", "RAG with pgvector", "n8n", "OCR and document parsing"],
   },
 ];

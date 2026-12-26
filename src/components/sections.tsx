@@ -2,7 +2,7 @@ import Image from "next/image";
 import { certificates } from "@/content/certificates";
 import { clientProjects, demoProjects } from "@/content/projects";
 import { clients, linkedinLabel, site } from "@/content/site";
-import { capabilities, skillGroups } from "@/content/skills";
+import { capabilities } from "@/content/skills";
 import { webWork } from "@/content/work";
 import { ProjectCard } from "./ProjectCard";
 import { WorkCarousel } from "./WorkCarousel";
@@ -128,34 +128,10 @@ export function CapabilitiesSection() {
   );
 }
 
-export function SkillsSection() {
-  return (
-    <Section id="skills" eyebrow="Technical skills" title="Tools, by evidence">
-      <div className="grid gap-10 md:grid-cols-[2fr_1fr]">
-        {skillGroups.map((g) => (
-          <div key={g.title}>
-            <h3 className="font-mono text-xs font-bold tracking-[0.2em] text-accent uppercase">
-              {g.title}
-            </h3>
-            <ul className="mt-4 flex flex-wrap gap-2">
-              {g.items.map((name) => (
-                <li key={name}>
-                  <TechBadge name={name} evidence={g.evidence} />
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-    </Section>
-  );
-}
-
 export function CertificatesSection() {
   return (
     <Section
       id="certificates"
-      tone="green"
       eyebrow="Always learning"
       title="Certifications"
       intro={
@@ -167,7 +143,7 @@ export function CertificatesSection() {
     >
       <ul className="grid gap-6 md:grid-cols-2">
         {certificates.map((c) => (
-          <li key={c.slug} className="tone-paper bg-paper p-5 sm:p-7">
+          <li key={c.slug} className="border border-line-strong bg-surface p-5 sm:p-7">
             <a
               href={c.image.src}
               target="_blank"

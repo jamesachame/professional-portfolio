@@ -8,7 +8,6 @@ import {
   CertificatesSection,
   ProjectsSection,
   WebsitesSection,
-  SkillsSection,
 } from "@/components/sections";
 
 export default function Home() {
@@ -19,7 +18,6 @@ export default function Home() {
       <ProjectsSection />
       <WebsitesSection />
       <CapabilitiesSection />
-      <SkillsSection />
       <CertificatesSection />
       <AboutSection />
       <ApproachSection />
